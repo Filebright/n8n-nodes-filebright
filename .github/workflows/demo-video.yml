@@ -1,0 +1,50 @@
+name: Demo video
+
+# Records a demo of the published package in a real n8n. Started by hand, because it costs a few cents.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODEL: qwen2.5:3b
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+      N8N_PERSONALIZATION_ENABLED: 'false'
+      N8N_SECURE_COOKIE: 'false'
+      OLLAMA_KEEP_ALIVE: 1h
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg xvfb fonts-inter
+      - run: pip install playwright
+      - run: npm install -g n8n
+      - name: Start a free AI model on this computer
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 1; done
+          ollama pull "$MODEL"
+          curl -s http://127.0.0.1:11434/api/generate -d "{\"model\":\"$MODEL\",\"prompt\":\"Hello\",\"keep_alive\":\"1h\"}" | tail -c 300
+      - name: Start n8n
+        run: |
+          nohup n8n start > n8n.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://localhost:5678/rest/settings | grep -q '^{' && break; sleep 1; done
+      - name: Record
+        run: |
+          export VERSION=$(npm view n8n-nodes-filebright version)
+          xvfb-run -a -s '-screen 0 1600x900x24' python3 demo/record.py
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo
+          path: |
+            demo.mp4
+            problem.png
+          retention-days: 7
