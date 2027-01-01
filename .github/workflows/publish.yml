@@ -1,0 +1,33 @@
+name: Publish
+
+# Sends a version to npm with a provenance statement, which shows that it was built here from this code.
+# It then waits in npm's Staged Packages until the owner approves it with two-factor authentication.
+on:
+  workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: Check everything without sending it to npm
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # lets GitHub sign the provenance statement
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --legacy-peer-deps
+      - run: npm run lint
+      - run: npm run build
+      - run: npm install -g npm@12
+      - run: npm stage publish --access public ${{ inputs.rehearsal && '--dry-run' || '--provenance' }}
+        env:
+          RELEASE_MODE: 'true'
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
