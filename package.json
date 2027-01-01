@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-filebright",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node that turns audio into text, reads text from images and PDFs, downloads files in bulk, and converts or compresses video",
 	"license": "MIT",
 	"homepage": "https://apify.com/filebright",
@@ -22,7 +22,7 @@
 	],
 	"author": {
 		"name": "Filebright",
-		"email": "376167836+Filebright@users.noreply.github.com",
+		"email": "filebright.tools@gmail.com",
 		"url": "https://apify.com/filebright"
 	},
 	"repository": {
