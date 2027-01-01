@@ -1,0 +1,25 @@
+name: Live test
+
+# Runs every operation in a real n8n against Apify. Started by hand, because it costs a few cents.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - run: npm pack --ignore-scripts
+      - run: npm install -g n8n
+      - run: node live-test.mjs
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
