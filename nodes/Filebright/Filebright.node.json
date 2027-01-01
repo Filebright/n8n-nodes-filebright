@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-filebright.filebright",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Productivity", "Utility"],
+	"alias": [
+		"Transcribe", "Transcription", "Audio to Text", "Speech to Text", "Subtitles", "SRT", "Word",
+		"OCR", "PDF to Text", "Image to Text", "Scan", "Receipt", "Searchable PDF",
+		"Bulk Download", "Download Images", "ZIP",
+		"Video Converter", "Compress Video", "MP4", "MP3", "MOV", "GIF", "Crop Video", "FFmpeg", "Apify"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://docs.apify.com/platform/integrations/api#api-token" }
+		],
+		"primaryDocumentation": [{ "url": "https://apify.com/filebright" }]
+	}
+}
