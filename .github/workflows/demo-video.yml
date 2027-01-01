@@ -4,7 +4,7 @@ name: Demo video
 on: workflow_dispatch
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   record:
@@ -48,3 +48,12 @@ jobs:
             demo.mp4
             problem.png
           retention-days: 7
+      - name: Keep the video on its own branch
+        run: |
+          cp demo.mp4 "$RUNNER_TEMP/demo.mp4"
+          git checkout -q --orphan demo-video
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/demo.mp4" n8n-nodes-filebright-demo.mp4
+          git add -f n8n-nodes-filebright-demo.mp4
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Demo video'
+          git push -qf origin demo-video
