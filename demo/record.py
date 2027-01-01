@@ -18,6 +18,7 @@ TOKEN = os.environ['APIFY_TOKEN']
 MODEL = os.environ.get('MODEL', 'qwen2.5:3b')
 OUT = os.environ.get('OUT', 'demo.mp4')
 NASA = 'https://commons.wikimedia.org/wiki/Special:FilePath/A_Warm_Welcome_for_the_Space_Stations_New_Crew_on_This_Week_%40NASA_April_10%2C_2020.webm'
+SPEECH = 'https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/samples/jfk.wav'
 SCAN = 'https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif'
 PICTURES = '\n'.join([
 	'https://commons.wikimedia.org/wiki/Special:FilePath/The_Blue_Marble_(remastered).jpg?width=1280',
@@ -194,8 +195,8 @@ try:
 	if find('editCredential-modal').count():
 		click(page.get_by_test_id('dialog-close-button').locator('visible=true'), 1)
 
-	say('4. Transcribe Audio: turn a NASA news video into text')
-	fill(find('parameter-input-links').locator('textarea'), NASA)
+	say('4. Transcribe Audio: turn a recorded speech into text')
+	fill(find('parameter-input-links').locator('textarea'), SPEECH)
 	run_step('Running on Apify...', 'The text, plus a transcript with speakers and times')
 	time.sleep(4)
 
