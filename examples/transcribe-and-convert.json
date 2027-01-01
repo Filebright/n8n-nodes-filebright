@@ -1,0 +1,81 @@
+{
+  "name": "Cut out the sound of a video, then transcribe it",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2",
+      "name": "Save the sound",
+      "type": "n8n-nodes-filebright.filebright",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "convertVideo",
+        "links": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Warm_Welcome_for_the_Space_Stations_New_Crew_on_This_Week_%40NASA_April_10%2C_2020.webm",
+        "convertTo": "mp3",
+        "options": {
+          "endTime": "1:00",
+          "maxCost": 0.1
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "Transcribe it",
+      "type": "n8n-nodes-filebright.filebright",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "transcribe",
+        "source": "binary",
+        "audioFiles": [
+          "makeSubtitles",
+          "makeWordFile"
+        ],
+        "options": {
+          "maxCost": 0.1
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Save the sound",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the sound": {
+      "main": [
+        [
+          {
+            "node": "Transcribe it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}
